@@ -361,7 +361,10 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
                                 : "text-yellow-text"
                             }`}
                           >
-                            IN {formatCountdown(remaining)}
+                            {/* T-0 is run open; igniters happen
+                                before it, so they read "IN" instead */}
+                            {relay.key === "run" ? "T-" : "IN "}
+                            {formatCountdown(remaining)}
                           </div>
                         );
                       }
