@@ -1,6 +1,14 @@
 import { memo, useEffect, useState } from "react";
 
 import { useLaunchMachineSelector } from "@/components/launchMachineProvider";
+import {
+  FIRE_BACK_TO_STANDBY_MS,
+  FIRE_IGNITER_BACKUP_OFF_MS,
+  FIRE_IGNITER_BACKUP_ON_MS,
+  FIRE_IGNITER_OFF_MS,
+  FIRE_IGNITER_ON_MS,
+  FIRE_RUN_OPEN_MS,
+} from "@/lib/fireSequence";
 
 type SolenoidField =
   | "gn2_drain"
@@ -37,14 +45,6 @@ const GN2_FILL_CLOSED_MS = 5000;
 const FILL_A_PULSE_MS = 500;
 const FILL_B_PULSE_MS = 1000;
 const FILL_C_PULSE_MS = 5000;
-
-// FIRE timing (must match constants in dev_fs_relays.h)
-const FIRE_IGNITER_ON_MS = 3000; // kFireIgniterOnDelayMs
-const FIRE_IGNITER_OFF_MS = 3500; // kFireIgniterOffDelayMs (500ms pulse)
-const FIRE_IGNITER_BACKUP_ON_MS = 4000; // primary on + 1000ms
-const FIRE_IGNITER_BACKUP_OFF_MS = 4500; // primary off + 1000ms
-const FIRE_RUN_OPEN_MS = 10000; // kFireRunOpenDelayMs
-const FIRE_BACK_TO_STANDBY_MS = 30000; // kFireBackToStandbyDelayMs
 
 const MAX_CUSTOM_OPEN_MS = 30000;
 

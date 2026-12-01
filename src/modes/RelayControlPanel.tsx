@@ -5,6 +5,13 @@ import {
   useLaunchMachineActorRef,
   useLaunchMachineSelector,
 } from "@/components/launchMachineProvider";
+import { useFireElapsed } from "@/hooks/useFireElapsed";
+import {
+  FIRE_IGNITER_BACKUP_ON_MS,
+  FIRE_IGNITER_ON_MS,
+  FIRE_RUN_OPEN_MS,
+  formatCountdown,
+} from "@/lib/fireSequence";
 import { DEVICES } from "@/lib/serverSchemas";
 import { fsStateToCommand } from "@/lib/serverSchemaUtils";
 import { useViewPrefsStore } from "@/stores/viewPrefsStore";
@@ -31,6 +38,16 @@ const FIRING_RELAYS = [
   { key: "igniter", label: "Igniter" },
   { key: "igniter_backup", label: "Igniter Backup" },
 ] as const;
+
+// During FIRE, a closed tile counts down to when the sequence opens it. The
+// tile still shows OPEN only once the station reports the relay open.
+const FIRE_COUNTDOWN_TARGETS: Partial<
+  Record<(typeof FIRING_RELAYS)[number]["key"], number>
+> = {
+  run: FIRE_RUN_OPEN_MS,
+  igniter: FIRE_IGNITER_ON_MS,
+  igniter_backup: FIRE_IGNITER_BACKUP_ON_MS,
+};
 
 type RelayKey =
   | (typeof RELAYS)[number]["key"]
@@ -93,6 +110,9 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
   );
 
   const isEnginePrime = fsState === "ENGINE_PRIME";
+
+  // Time into the automatic FIRE sequence, for the "IN 6.2s" tile countdowns.
+  const fireElapsed = useFireElapsed();
 
   const handleToggle = useCallback(
     (relayKey: RelayKey) => {
@@ -326,9 +346,31 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
                     <div className="font-semibold leading-tight text-center text-[13px]">
                       {relay.label}
                     </div>
-                    <div className="font-medium text-[13px] opacity-70">
-                      {isOn ? "OPEN" : "CLOSED"}
-                    </div>
+                    {(() => {
+                      const opensAt = FIRE_COUNTDOWN_TARGETS[relay.key];
+                      const remaining =
+                        !isOn && fireElapsed !== null && opensAt !== undefined
+                          ? opensAt - fireElapsed
+                          : null;
+                      if (remaining !== null && remaining > 0) {
+                        return (
+                          <div
+                            className={`font-mono font-bold tabular-nums text-[13px] ${
+                              relay.key === "run" && remaining <= 3000
+                                ? "text-red-text"
+                                : "text-yellow-text"
+                            }`}
+                          >
+                            IN {formatCountdown(remaining)}
+                          </div>
+                        );
+                      }
+                      return (
+                        <div className="font-medium text-[13px] opacity-70">
+                          {isOn ? "OPEN" : "CLOSED"}
+                        </div>
+                      );
+                    })()}
                   </button>
                 );
               })}
