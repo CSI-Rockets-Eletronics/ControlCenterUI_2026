@@ -1,9 +1,21 @@
 /* eslint-disable import/no-default-export */
+// Must match --ui-scale in src/index.css. Media queries ignore the root font
+// size, so breakpoints are scaled here to fire where they did at 80% zoom.
+const UI_SCALE = 0.8;
+const scaledScreen = (px) => `${Math.round(px * UI_SCALE)}px`;
+
 /** @type {import('tailwindcss').Config} */
 const config = {
   darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
+    screens: {
+      sm: scaledScreen(640),
+      md: scaledScreen(768),
+      lg: scaledScreen(1024),
+      xl: scaledScreen(1280),
+      "2xl": scaledScreen(1536),
+    },
     extend: {
       fontFamily: {
         sans: [

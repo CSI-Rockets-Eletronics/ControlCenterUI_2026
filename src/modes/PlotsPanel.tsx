@@ -63,7 +63,7 @@ const SignalButton = memo(function SignalButton({
       title={meta.label}
       // text scales with window width (~15px at 1480); long names get "…"
       // on very narrow windows instead of wrapping to a third row
-      className={`flex-auto min-w-0 truncate px-3 py-2.5 rounded-lg text-[clamp(12px,0.95vw,16px)] font-medium ${
+      className={`flex-auto min-w-0 truncate px-3 py-2.5 rounded-lg text-[clamp(0.75rem,calc(0.95vw*var(--ui-scale)),1rem)] font-medium ${
         isSelected
           ? "ui-selected"
           : "bg-gray-bg-2 text-gray-text hover:bg-gray-el-bg-hover"

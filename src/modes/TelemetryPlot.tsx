@@ -261,14 +261,20 @@ export const TelemetryPlot = memo(function TelemetryPlot({
     () => ({ top: 5, right: 10, left: 0, bottom: 5 }),
     [],
   );
-  const xAxisTick = useMemo(() => ({ fill: "#64748b", fontSize: 11 }), []);
-  const yAxisTick = useMemo(() => ({ fill: "#64748b", fontSize: 11 }), []);
+  const xAxisTick = useMemo(
+    () => ({ fill: "#64748b", fontSize: "0.6875rem" }),
+    [],
+  );
+  const yAxisTick = useMemo(
+    () => ({ fill: "#64748b", fontSize: "0.6875rem" }),
+    [],
+  );
   const tooltipContentStyle = useMemo(
     () => ({
       backgroundColor: "rgb(var(--gray-bg-1))",
       border: "none",
-      borderRadius: "8px",
-      fontSize: "12px",
+      borderRadius: "0.5rem",
+      fontSize: "0.75rem",
     }),
     [],
   );

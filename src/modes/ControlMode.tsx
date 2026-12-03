@@ -21,7 +21,7 @@ export const ControlMode = memo(function ControlMode() {
         <div className="flex-shrink-0">
           <RelayControlPanel />
         </div>
-        <div className="flex-shrink-0 grid grid-cols-[360px,1fr] gap-2">
+        <div className="flex-shrink-0 grid grid-cols-[22.5rem,1fr] gap-2">
           <div className="flex flex-col gap-2">
             <ElectronicsRegulator />
             <SolenoidTimers />
@@ -44,7 +44,7 @@ export const ControlMode = memo(function ControlMode() {
       <div className="flex-shrink-0">
         <RelayControlPanel />
       </div>
-      <div className="flex-1 min-h-[320px]">
+      <div className="flex-1 min-h-[20rem]">
         <FixedPlotsPanel />
       </div>
     </div>

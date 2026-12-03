@@ -217,7 +217,7 @@ const RecalibrateColumn = memo(function RecalibrateColumn({
           : "cursor-not-allowed opacity-50",
       ].join(" ")}
     >
-      <div className="font-medium leading-tight text-center text-[13px]">
+      <div className="font-medium leading-tight text-center text-[0.8125rem]">
         {b.label}
       </div>
     </button>
@@ -382,10 +382,10 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
             isOn ? "ui-dot-on" : "bg-red-solid"
           }`}
         />
-        <div className="font-semibold leading-tight text-center text-[13px]">
+        <div className="font-semibold leading-tight text-center text-[0.8125rem]">
           {relay.label}
         </div>
-        <div className="font-medium text-[13px] opacity-70">
+        <div className="font-medium text-[0.8125rem] opacity-70">
           {isOn ? "OPEN" : "CLOSED"}
         </div>
       </button>
@@ -411,7 +411,7 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
           {/* 12 columns (2 per action-row button): arming = 3 (1.5 buttons),
               recalibrate = 3 (1.5 buttons), relays = 6 (old view: 1 / 2 of 3, recalibrate inside the 2) */}
           <div
-            className={`grid flex-1 gap-2 min-h-[150px] ${oldView ? "grid-cols-3" : "grid-cols-12"}`}
+            className={`grid flex-1 gap-2 min-h-[9.375rem] ${oldView ? "grid-cols-3" : "grid-cols-12"}`}
           >
             {/* Arming: all three on = ARMED, which unlocks the firing relays */}
             <div
@@ -449,7 +449,7 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
                       }`}
                     >
                       <span
-                        className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
+                        className={`absolute top-[0.1875rem] left-[0.1875rem] w-3.5 h-3.5 rounded bg-white ${
                           on ? "translate-x-4" : ""
                         }`}
                       />
@@ -493,10 +493,10 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
                           isOn ? "ui-dot-on" : "bg-red-solid"
                         }`}
                       />
-                      <div className="font-medium leading-tight text-center text-[13px]">
+                      <div className="font-medium leading-tight text-center text-[0.8125rem]">
                         {relay.label}
                       </div>
-                      <div className="font-medium text-[13px] opacity-70">
+                      <div className="font-medium text-[0.8125rem] opacity-70">
                         {isOn ? "OPEN" : "CLOSED"}
                       </div>
                     </button>
@@ -507,7 +507,7 @@ export const RelayControlPanel = memo(function RelayControlPanel() {
           </div>
 
           <div
-            className={`grid gap-2 auto-rows-[44px] ${oldView ? "grid-cols-3" : "grid-cols-6"}`}
+            className={`grid gap-2 auto-rows-[2.75rem] ${oldView ? "grid-cols-3" : "grid-cols-6"}`}
           >
             {/* In the old view these live in Command center instead */}
             {!oldView &&

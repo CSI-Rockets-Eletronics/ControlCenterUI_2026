@@ -51,7 +51,7 @@ const PulseButton = memo(function PulseButton({
       onClick={handleClick}
       disabled={isPending}
       className={[
-        "min-w-[72px] px-5 py-2 rounded-lg border-2 transition-all text-base font-semibold whitespace-nowrap",
+        "min-w-[4.5rem] px-5 py-2 rounded-lg border-2 transition-all text-base font-semibold whitespace-nowrap",
         isActive
           ? "ui-active"
           : isPending
@@ -98,7 +98,7 @@ export const PulseFill = memo(function PulseFill() {
   // Compact inline row so it can sit in the Live telemetry header.
   return (
     <div className="flex items-center gap-3">
-      <span className="font-medium text-[15px] tracking-[-0.02em] whitespace-nowrap text-gray-text">
+      <span className="font-medium text-[0.9375rem] tracking-[-0.02em] whitespace-nowrap text-gray-text">
         Pulse fill
       </span>
       <div className="flex gap-2">

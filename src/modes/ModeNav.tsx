@@ -375,7 +375,7 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
         <div className="flex items-center gap-2">
           <Link
             to={`/${environmentKey}/control${location.search}`}
-            className="inline-flex items-center font-normal gap-3 text-[32px] leading-[37px] tracking-[-0.64px] text-gray-text hover:opacity-80"
+            className="inline-flex items-center font-normal gap-3 text-[2rem] leading-[2.3125rem] tracking-[-0.04rem] text-gray-text hover:opacity-80"
           >
             {/* 40px tile, same height and rounding as the header pills; black/white
                 (inverted in dark mode) with the logo in the opposite color */}
@@ -593,7 +593,7 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                         }`}
                       >
                         <span
-                          className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
+                          className={`absolute top-[0.1875rem] left-[0.1875rem] w-3.5 h-3.5 rounded bg-white ${
                             simOn ? "translate-x-4" : ""
                           }`}
                         />
@@ -618,7 +618,7 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                         }`}
                       >
                         <span
-                          className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
+                          className={`absolute top-[0.1875rem] left-[0.1875rem] w-3.5 h-3.5 rounded bg-white ${
                             confirmRecalibration ? "translate-x-4" : ""
                           }`}
                         />
@@ -642,7 +642,7 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                         }`}
                       >
                         <span
-                          className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
+                          className={`absolute top-[0.1875rem] left-[0.1875rem] w-3.5 h-3.5 rounded bg-white ${
                             isDark ? "translate-x-4" : ""
                           }`}
                         />
@@ -667,7 +667,7 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                         }`}
                       >
                         <span
-                          className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
+                          className={`absolute top-[0.1875rem] left-[0.1875rem] w-3.5 h-3.5 rounded bg-white ${
                             isFullscreen ? "translate-x-4" : ""
                           }`}
                         />
@@ -687,7 +687,7 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                         }`}
                       >
                         <span
-                          className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
+                          className={`absolute top-[0.1875rem] left-[0.1875rem] w-3.5 h-3.5 rounded bg-white ${
                             oldView ? "translate-x-4" : ""
                           }`}
                         />

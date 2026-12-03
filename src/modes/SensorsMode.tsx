@@ -97,10 +97,10 @@ const ChannelChip = memo(function ChannelChip({
             : "1.5px solid rgb(var(--gray-text-dim))",
         }}
       />
-      <span className="font-medium whitespace-nowrap text-[13px]">
+      <span className="font-medium whitespace-nowrap text-[0.8125rem]">
         {defaultChannelName(kind, index)}
       </span>
-      <span className="ml-auto font-medium whitespace-nowrap text-[13px] tabular-nums opacity-70">
+      <span className="ml-auto font-medium whitespace-nowrap text-[0.8125rem] tabular-nums opacity-70">
         {connected ? formatValue(kind, value) : "empty"}
       </span>
     </button>
@@ -133,16 +133,16 @@ const ChannelPool = memo(function ChannelPool({ kind }: { kind: SensorKind }) {
 // Graphs: one per active channel; drag one onto another to reorder
 
 const chartMargin = { top: 5, right: 10, left: 0, bottom: 0 };
-const axisTick = { fill: "#64748b", fontSize: 11 };
+const axisTick = { fill: "#64748b", fontSize: "0.6875rem" };
 const tooltipContentStyle = {
   backgroundColor: "rgb(var(--gray-bg-1))",
   border: "none",
-  borderRadius: "8px",
-  fontSize: "12px",
+  borderRadius: "0.5rem",
+  fontSize: "0.75rem",
 };
 const tooltipLabelStyle = { color: "rgb(var(--gray-text-dim))" };
-/** Row height = one third of the panel, minus the two 8px gaps. */
-const GRAPH_GRID_STYLE = { gridAutoRows: "calc((100% - 16px) / 3)" };
+/** Row height = one third of the panel, minus the two gap-2 (0.5rem) gaps. */
+const GRAPH_GRID_STYLE = { gridAutoRows: "calc((100% - 1rem) / 3)" };
 const xDomain: [number, number] = [0, HISTORY_S];
 const yDomain: [string, string] = ["auto", "auto"];
 const tickFormatter = (v: number) => `${v.toFixed(0)}s`;
@@ -288,8 +288,10 @@ const SensorGraph = memo(function SensorGraph({
           className="rounded-full h-2.5 w-2.5"
           style={{ backgroundColor: color }}
         />
-        <span className="font-medium text-[13px] text-gray-text">{name}</span>
-        <span className="ml-auto font-medium text-[13px] tabular-nums text-gray-text">
+        <span className="font-medium text-[0.8125rem] text-gray-text">
+          {name}
+        </span>
+        <span className="ml-auto font-medium text-[0.8125rem] tabular-nums text-gray-text">
           {formatValue(kind, value)}{" "}
           <span className="text-gray-text-dim">{UNIT[kind]}</span>
         </span>
@@ -412,10 +414,10 @@ const TotalGraph = memo(function TotalGraph({
               className="rounded-full h-2.5 w-2.5"
               style={{ backgroundColor: channelColor(c) }}
             />
-            <span className="font-medium text-[13px] text-gray-text">
+            <span className="font-medium text-[0.8125rem] text-gray-text">
               {defaultChannelName(kind, c)}
             </span>
-            <span className="font-medium text-[13px] tabular-nums text-gray-text">
+            <span className="font-medium text-[0.8125rem] tabular-nums text-gray-text">
               {formatValue(kind, latestRow?.[`c${c}`])}{" "}
               <span className="text-gray-text-dim">{UNIT[kind]}</span>
             </span>
@@ -529,7 +531,7 @@ const SensorGraphs = memo(function SensorGraphs({
           role="dialog"
           aria-modal="true"
           onMouseDown={stopPropagation}
-          className="w-full p-2 rounded-lg max-w-[1400px] h-[80vh] ui-section"
+          className="w-full p-2 rounded-lg max-w-[87.5rem] h-[80vh] ui-section"
         >
           {shown === "total" ? (
             <TotalGraph kind={kind} onClosePopup={close} />
@@ -543,7 +545,7 @@ const SensorGraphs = memo(function SensorGraphs({
 
   if (active.length === 0)
     return (
-      <div className="flex items-center justify-center flex-1 font-medium rounded-card bg-gray-bg-2 text-[13px] text-gray-text-dim">
+      <div className="flex items-center justify-center flex-1 font-medium rounded-card bg-gray-bg-2 text-[0.8125rem] text-gray-text-dim">
         Click a {kind === "pt" ? "PT" : "TC"} above to show its graph
       </div>
     );
