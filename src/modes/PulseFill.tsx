@@ -10,17 +10,26 @@ import { type FsCommand } from "@/lib/serverSchemas";
 const PULSE_COMMANDS = [
   {
     label: "1/4s",
-    command: "STATE_GN2_PULSE_FILL_A" as Exclude<FsCommand, "STATE_CUSTOM">,
+    command: "STATE_GN2_PULSE_FILL_A" as Exclude<
+      FsCommand,
+      "STATE_CUSTOM" | "EREG_SET_GAINS"
+    >,
     state: "GN2_PULSE_FILL_A",
   },
   {
     label: "1s",
-    command: "STATE_GN2_PULSE_FILL_B" as Exclude<FsCommand, "STATE_CUSTOM">,
+    command: "STATE_GN2_PULSE_FILL_B" as Exclude<
+      FsCommand,
+      "STATE_CUSTOM" | "EREG_SET_GAINS"
+    >,
     state: "GN2_PULSE_FILL_B",
   },
   {
     label: "5s",
-    command: "STATE_GN2_PULSE_FILL_C" as Exclude<FsCommand, "STATE_CUSTOM">,
+    command: "STATE_GN2_PULSE_FILL_C" as Exclude<
+      FsCommand,
+      "STATE_CUSTOM" | "EREG_SET_GAINS"
+    >,
     state: "GN2_PULSE_FILL_C",
   },
 ] as const;
@@ -29,10 +38,12 @@ const PULSE_COMMANDS = [
 
 interface PulseButtonProps {
   label: string;
-  command: Exclude<FsCommand, "STATE_CUSTOM">;
+  command: Exclude<FsCommand, "STATE_CUSTOM" | "EREG_SET_GAINS">;
   isActive: boolean;
   isPending: boolean;
-  onClick: (command: Exclude<FsCommand, "STATE_CUSTOM">) => void;
+  onClick: (
+    command: Exclude<FsCommand, "STATE_CUSTOM" | "EREG_SET_GAINS">,
+  ) => void;
 }
 
 const PulseButton = memo(function PulseButton({
@@ -51,12 +62,12 @@ const PulseButton = memo(function PulseButton({
       onClick={handleClick}
       disabled={isPending}
       className={[
-        "min-w-[72px] px-5 py-2 rounded-lg border-2 transition-all text-base font-semibold whitespace-nowrap",
+        "flex-1 px-3 py-2 rounded-lg border-2 transition-all text-xs font-bold",
         isActive
-          ? "ui-active"
+          ? "bg-green-bg border-green-solid text-green-text"
           : isPending
             ? "bg-blue-bg border-blue-solid text-blue-text animate-pulse"
-            : "bg-gray-bg-2 border-transparent text-gray-text hover:bg-gray-el-bg-hover",
+            : "bg-gray-bg-2 border-gray-border text-gray-text hover:bg-gray-el-bg-hover",
         isPending ? "cursor-not-allowed" : "cursor-pointer",
       ].join(" ")}
     >
@@ -69,7 +80,7 @@ export const PulseFill = memo(function PulseFill() {
   const launchActorRef = useLaunchMachineActorRef();
   const [pending, setPending] = useState<Exclude<
     FsCommand,
-    "STATE_CUSTOM"
+    "STATE_CUSTOM" | "EREG_SET_GAINS"
   > | null>(null);
 
   const fsState = useLaunchMachineSelector(
@@ -77,7 +88,7 @@ export const PulseFill = memo(function PulseFill() {
   );
 
   const handleClick = useCallback(
-    (command: Exclude<FsCommand, "STATE_CUSTOM">) => {
+    (command: Exclude<FsCommand, "STATE_CUSTOM" | "EREG_SET_GAINS">) => {
       const snapshot = launchActorRef.getSnapshot();
       if (!snapshot) return;
 
@@ -95,12 +106,11 @@ export const PulseFill = memo(function PulseFill() {
     [launchActorRef, pending],
   );
 
-  // Compact inline row so it can sit in the Live telemetry header.
   return (
-    <div className="flex items-center gap-3">
-      <span className="font-medium text-[15px] tracking-[-0.02em] whitespace-nowrap text-gray-text">
-        Pulse fill
-      </span>
+    <div className="p-2">
+      <div className="mb-2 text-xs font-semibold text-gray-text">
+        Pulse Fill
+      </div>
       <div className="flex gap-2">
         {PULSE_COMMANDS.map((pulse) => (
           <PulseButton
