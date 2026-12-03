@@ -15,7 +15,7 @@ import {
 import { catchError, useApi } from "@/hooks/useApi";
 import { useEnvironmentKey } from "@/hooks/useEnvironmentKey";
 import { useSessionName } from "@/hooks/useSessionName";
-import { DEVICES } from "@/lib/serverSchemas";
+import { DEVICES, type FsCommandMessage } from "@/lib/serverSchemas";
 import {
   effectiveServer,
   isLocalServer,
@@ -62,6 +62,24 @@ const SHORTCUT_MOD =
 interface Props {
   currentPath: string;
 }
+
+const RECALIBRATE_MESSAGES = [
+  {
+    label: "Recalibrate transducers",
+    device: DEVICES.firingStation,
+    data: { command: "RECALIBRATE_TRANSDUCERS" } satisfies FsCommandMessage,
+  },
+  {
+    label: "Recalibrate load cell 1",
+    device: DEVICES.loadCell1,
+    data: "calibrate",
+  },
+  {
+    label: "Recalibrate load cell 2",
+    device: DEVICES.loadCell2,
+    data: "calibrate",
+  },
+];
 
 /**
  * In-app confirmation before leaving simulation for live hardware.
@@ -134,10 +152,6 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
   const { isDark, toggleDark } = useColorTheme();
   const oldView = useViewPrefsStore((s) => s.oldView);
   const toggleOldView = useViewPrefsStore((s) => s.toggleOldView);
-  const confirmRecalibration = useViewPrefsStore((s) => s.confirmRecalibration);
-  const toggleConfirmRecalibration = useViewPrefsStore(
-    (s) => s.toggleConfirmRecalibration,
-  );
   const [searchParams] = useSearchParams();
   const serverParam = searchParams.get("server");
   const simOn = isLocalServer(serverParam);
@@ -198,6 +212,18 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
 
   const usingCustomSession = sessionName != null;
 
+  const handleRecalibrateAll = useCallback(() => {
+    if (!canSend) return;
+    launchActorRef.send({
+      type: "SEND_MANUAL_MESSAGES",
+      messages: RECALIBRATE_MESSAGES.map((m) => ({
+        device: m.device,
+        data: m.data,
+      })),
+    });
+    setUtilsOpen(false);
+  }, [launchActorRef, canSend]);
+
   const handleRestart = useCallback(() => {
     if (!canSend) return;
     launchActorRef.send({
@@ -252,7 +278,6 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
   const isControl = currentPath.includes("/control");
   const isData = currentPath.includes("/data");
   const isPid = currentPath.endsWith("/pid");
-  const isSensors = currentPath.endsWith("/sensors");
 
   // Option/Alt + 1/2/3 switches tabs. Match e.code (physical key): on macOS
   // Option+1 types "¡", so e.key isn't "1".
@@ -347,8 +372,7 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
     const tabs: Record<string, string> = {
       Digit1: "control",
       Digit2: "pid",
-      Digit3: "sensors",
-      Digit4: "data",
+      Digit3: "data",
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -480,31 +504,17 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
             </kbd>
           </Link>
           <Link
-            to={`/${environmentKey}/sensors${location.search}`}
-            className={`inline-flex items-center px-6 py-2 rounded-lg font-medium whitespace-nowrap transition-all ${
-              isSensors
-                ? "ui-selected "
-                : "bg-gray-el-bg text-gray-text hover:bg-gray-el-bg-hover"
-            }`}
-            title={`Shortcut: ${SHORTCUT_MOD}3`}
-          >
-            SENSORS
-            <kbd className="ml-2 font-sans text-xs font-medium leading-none opacity-60">
-              {SHORTCUT_MOD}3
-            </kbd>
-          </Link>
-          <Link
             to={`/${environmentKey}/data${location.search}`}
             className={`inline-flex items-center px-6 py-2 rounded-lg font-medium whitespace-nowrap transition-all ${
               isData
                 ? "ui-selected "
                 : "bg-gray-el-bg text-gray-text hover:bg-gray-el-bg-hover"
             }`}
-            title={`Shortcut: ${SHORTCUT_MOD}4`}
+            title={`Shortcut: ${SHORTCUT_MOD}3`}
           >
             DATA DISPLAY
             <kbd className="ml-2 font-sans text-xs font-medium leading-none opacity-60">
-              {SHORTCUT_MOD}4
+              {SHORTCUT_MOD}3
             </kbd>
           </Link>
 
@@ -545,6 +555,17 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                       className="px-3 py-2 text-sm font-medium text-left rounded-lg ui-selected hover:opacity-90"
                     >
                       FS health
+                    </button>
+                    <button
+                      onClick={handleRecalibrateAll}
+                      disabled={!canSend}
+                      className={`px-3 py-2 rounded-lg text-sm font-medium text-left transition-all ${
+                        canSend
+                          ? "ui-selected hover:opacity-90"
+                          : "bg-gray-el-bg text-gray-text-dim cursor-not-allowed"
+                      }`}
+                    >
+                      Recalibrate all
                     </button>
                     <button
                       onClick={handleRestart}
@@ -603,23 +624,21 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                       <p className="px-1 text-xs text-red-text">{simError}</p>
                     )}
                     <button
-                      onClick={toggleConfirmRecalibration}
+                      onClick={toggleOldView}
                       role="switch"
-                      aria-checked={confirmRecalibration}
-                      title="Ask before sending a recalibrate command"
+                      aria-checked={oldView}
+                      title="Show Electronics regulator, Solenoid timers and Command center on the Control page"
                       className="flex items-center justify-between px-3 py-2 text-sm font-medium text-left rounded-lg bg-gray-bg-2 hover:bg-gray-el-bg-hover text-gray-text transition-all"
                     >
-                      Confirm recalibration?
+                      Old view
                       <span
                         className={`relative w-9 h-5 rounded-md ${
-                          confirmRecalibration
-                            ? "ui-dot-on"
-                            : "bg-gray-border-hover"
+                          oldView ? "ui-dot-on" : "bg-gray-border-hover"
                         }`}
                       >
                         <span
                           className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
-                            confirmRecalibration ? "translate-x-4" : ""
+                            oldView ? "translate-x-4" : ""
                           }`}
                         />
                       </span>
@@ -669,26 +688,6 @@ export const ModeNav = memo(function ModeNav({ currentPath }: Props) {
                         <span
                           className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
                             isFullscreen ? "translate-x-4" : ""
-                          }`}
-                        />
-                      </span>
-                    </button>
-                    <button
-                      onClick={toggleOldView}
-                      role="switch"
-                      aria-checked={oldView}
-                      title="Show Electronics regulator, Solenoid timers and Command center on the Control page"
-                      className="flex items-center justify-between px-3 py-2 text-sm font-medium text-left rounded-lg bg-gray-bg-2 hover:bg-gray-el-bg-hover text-gray-text transition-all"
-                    >
-                      Old view
-                      <span
-                        className={`relative w-9 h-5 rounded-md ${
-                          oldView ? "ui-dot-on" : "bg-gray-border-hover"
-                        }`}
-                      >
-                        <span
-                          className={`absolute top-[3px] left-[3px] w-3.5 h-3.5 rounded bg-white ${
-                            oldView ? "translate-x-4" : ""
                           }`}
                         />
                       </span>

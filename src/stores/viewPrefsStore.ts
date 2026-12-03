@@ -13,9 +13,6 @@ interface ViewPrefsState {
    */
   oldView: boolean;
   toggleOldView: () => void;
-  /** Ask before sending a recalibrate command. On by default. */
-  confirmRecalibration: boolean;
-  toggleConfirmRecalibration: () => void;
   /** Data Display layout. */
   dataView: DataView;
   setDataView: (view: DataView) => void;
@@ -32,9 +29,6 @@ export const useViewPrefsStore = create<ViewPrefsState>()(
     (set) => ({
       oldView: false,
       toggleOldView: () => set((s) => ({ oldView: !s.oldView })),
-      confirmRecalibration: true,
-      toggleConfirmRecalibration: () =>
-        set((s) => ({ confirmRecalibration: !s.confirmRecalibration })),
       dataView: "cards",
       setDataView: (dataView) => set({ dataView }),
       focusSignal: null,

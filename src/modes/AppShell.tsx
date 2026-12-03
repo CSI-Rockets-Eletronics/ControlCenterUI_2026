@@ -11,7 +11,6 @@ import { ControlMode } from "./ControlMode";
 import { DataDisplayMode } from "./DataDisplayMode";
 import { ModeNav } from "./ModeNav";
 import { PidMode } from "./PidMode";
-import { SensorsMode } from "./SensorsMode";
 
 const AppShellInner = memo(function AppShellInner() {
   const location = useLocation();
@@ -38,11 +37,9 @@ const AppShellInner = memo(function AppShellInner() {
           <Route path="/control" element={<ControlMode />} />
           <Route path="/data" element={<DataDisplayMode />} />
           <Route path="/pid" element={<PidMode />} />
-          <Route path="/sensors" element={<SensorsMode />} />
           <Route path="/:sessionName/control" element={<ControlMode />} />
           <Route path="/:sessionName/data" element={<DataDisplayMode />} />
           <Route path="/:sessionName/pid" element={<PidMode />} />
-          <Route path="/:sessionName/sensors" element={<SensorsMode />} />
           {/* keep ?server= etc.; dropping it silently switches useApi() to DEFAULT_SERVER */}
           <Route
             path="*"
