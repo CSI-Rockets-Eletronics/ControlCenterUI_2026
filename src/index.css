@@ -14,7 +14,17 @@
   font-display: swap;
 }
 
+/* Whole-UI scale. The console was only usable at 80% browser zoom, so that
+   is now the default. Tailwind sizes are rem, so scaling the root font size
+   scales the layout. Use rem (not px) for new sizes so they follow it.
+   CSS zoom was not used: it breaks Recharts hover (cursor lands off the mouse).
+   Keep UI_SCALE in tailwind.config.js in sync for breakpoints. */
+:root {
+  --ui-scale: 0.8;
+}
+
 html {
+  font-size: calc(var(--ui-scale) * 100%);
   font-family:
     bdoGrotesk, "bdoGrotesk Fallback", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.02em; /* -0.64px at 32px */
@@ -121,19 +131,19 @@ html.dark {
   /* P&ID diagram card: like .ui-card, but darker (dark) / white (light) */
   .ui-pid-card {
     background-color: rgb(var(--pid-bg));
-    border-radius: 12px;
+    border-radius: 0.75rem;
   }
 
   .ui-card {
     background-color: rgb(var(--gray-bg-2));
     /* transparent, so size stays the same and state colors can still show */
     border: 2px solid transparent;
-    border-radius: 12px;
+    border-radius: 0.75rem;
   }
 
   .ui-tile {
     background-color: rgb(var(--gray-el-bg));
-    border-radius: 8px;
+    border-radius: 0.5rem;
   }
 
   /* Active / on state for buttons: solid black fill, white text
@@ -187,13 +197,13 @@ html.dark {
 
   /* corner radius alone, for cards whose colors change with state */
   .rounded-card {
-    border-radius: 10px;
+    border-radius: 0.625rem;
   }
 
   /* Sentence-case header with tight tracking, like "Prediction markets" */
   .ui-section-title {
-    font-size: 18px;
-    line-height: 24px;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: rgb(var(--gray-text));

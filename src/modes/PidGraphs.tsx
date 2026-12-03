@@ -84,12 +84,12 @@ const GRAPHS: GraphConfig[] = [
 ];
 
 const TIME_RANGE_SECONDS = 120;
-const TICK_STYLE = { fontSize: 10 } as const;
+const TICK_STYLE = { fontSize: "0.625rem" } as const;
 const TOOLTIP_CONTENT_STYLE = {
   backgroundColor: "rgb(var(--gray-bg-1))",
   border: "none",
-  borderRadius: "4px",
-  fontSize: "11px",
+  borderRadius: "0.25rem",
+  fontSize: "0.6875rem",
 } as const;
 const X_DOMAIN: [number, number] = [-TIME_RANGE_SECONDS, 0];
 const AUTO_DOMAIN = ["auto", "auto"] as [string, string];
@@ -131,7 +131,7 @@ const PidGraph = memo(function PidGraph({ config }: { config: GraphConfig }) {
   return (
     <div className="flex flex-col min-h-0 p-3 ui-card">
       <div className="flex flex-wrap items-baseline justify-between mb-1 gap-x-3">
-        <h3 className="font-medium text-[15px] tracking-[-0.01em] text-gray-text">
+        <h3 className="font-medium text-[0.9375rem] tracking-[-0.01em] text-gray-text">
           {config.title}
         </h3>
         <div className="flex flex-wrap items-baseline gap-x-4 whitespace-nowrap">

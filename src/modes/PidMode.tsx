@@ -1027,7 +1027,7 @@ export const PidMode = memo(function PidMode() {
   return (
     <HoverCtx.Provider value={hoverCtx}>
       <div
-        className={`h-full p-4 grid gap-2 ${graphs ? "grid-cols-2" : "grid-cols-[300px,1fr]"}`}
+        className={`h-full p-4 grid gap-2 ${graphs ? "grid-cols-2" : "grid-cols-[18.75rem,1fr]"}`}
       >
         {graphs ? <PidGraphs /> : <PidTables />}
 

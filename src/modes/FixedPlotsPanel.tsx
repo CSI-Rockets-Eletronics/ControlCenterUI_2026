@@ -48,7 +48,7 @@ function PlotHeader({ title, unit }: { title: string; unit: string }) {
   const action = onClose ?? onExpand;
   return (
     <div className="flex items-center justify-between mb-2">
-      <h3 className="font-medium text-[16px] tracking-[-0.01em] text-gray-text">
+      <h3 className="font-medium text-[1rem] tracking-[-0.01em] text-gray-text">
         {title}
       </h3>
       <div className="flex items-center gap-2">
@@ -117,14 +117,14 @@ const TIME_RANGE_SECONDS = 120;
 // Live telemetry grid fits the window without scrolling.
 const FILL_HEIGHT = { flex: "1 1 0px", minHeight: 0 } as const;
 
-const X_AXIS_TICK_STYLE = { fontSize: 10 } as const;
+const X_AXIS_TICK_STYLE = { fontSize: "0.625rem" } as const;
 const X_AXIS_LABEL = {
   value: "Time (s)",
   position: "insideBottom",
   offset: -5,
-  fontSize: 10,
+  fontSize: "0.625rem",
 } as const;
-const Y_AXIS_TICK_STYLE = { fontSize: 10 } as const;
+const Y_AXIS_TICK_STYLE = { fontSize: "0.625rem" } as const;
 
 // Short tick labels. Recharts picks "nice" ticks only when the domain is
 // clean; noisy data otherwise gives labels like -0.5417073 that overflow the
@@ -137,11 +137,11 @@ const formatValueTick = (v: number) =>
 const TOOLTIP_CONTENT_STYLE = {
   backgroundColor: "rgb(var(--gray-bg-1))",
   border: "none",
-  borderRadius: "4px",
-  fontSize: "11px",
+  borderRadius: "0.25rem",
+  fontSize: "0.6875rem",
 } as const;
 
-const LEGEND_WRAPPER_STYLE = { fontSize: "10px" } as const;
+const LEGEND_WRAPPER_STYLE = { fontSize: "0.625rem" } as const;
 
 /** toFixed without "-0" for small negatives around zero. */
 const fix = (v: number, digits: number) =>
@@ -729,7 +729,7 @@ export const FixedPlotsPanel = memo(function FixedPlotsPanel() {
             role="dialog"
             aria-modal="true"
             onMouseDown={stopPropagation}
-            className="w-full p-2 rounded-lg max-w-[1400px] h-[80vh] ui-section"
+            className="w-full p-2 rounded-lg max-w-[87.5rem] h-[80vh] ui-section"
           >
             <PlotFrameCtx.Provider value={closeCtx}>
               {PLOTS[expanded]()}

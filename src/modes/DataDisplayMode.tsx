@@ -55,12 +55,12 @@ const SignalCard = memo(function SignalCard({
           className="rounded-full w-2.5 h-2.5 shrink-0"
           style={{ backgroundColor: meta.color }}
         />
-        <h3 className="font-medium truncate text-[clamp(15px,2.1vh,19px)] tracking-[-0.01em] text-gray-text">
+        <h3 className="font-medium truncate text-[clamp(0.9375rem,calc(2.1vh*var(--ui-scale)),1.1875rem)] tracking-[-0.01em] text-gray-text">
           {meta.label}
         </h3>
       </div>
 
-      <div className="font-normal leading-tight text-[clamp(22px,3.6vh,36px)] tracking-[-0.02em] tabular-nums text-gray-text">
+      <div className="font-normal leading-tight text-[clamp(1.375rem,calc(3.6vh*var(--ui-scale)),2.25rem)] tracking-[-0.02em] tabular-nums text-gray-text">
         {DISABLED_SIGNALS.has(signal) ? (
           <span className="text-gray-text-dim">Sensor off</span>
         ) : (
@@ -175,7 +175,13 @@ const SidebarCard = memo(function SidebarCard({
 
 /** Chart height that fills the window below the nav and stat tiles. */
 function useFocusChartHeight() {
-  const calc = () => Math.max(260, window.innerHeight - 360);
+  // 260 / 360 are CSS px at 100% scale; the layout is in rem, so scale them
+  // by the root font size (see --ui-scale in index.css).
+  const calc = () => {
+    const scale =
+      parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+    return Math.max(260 * scale, window.innerHeight - 360 * scale);
+  };
   const [height, setHeight] = useState(calc);
   useEffect(() => {
     const onResize = () => setHeight(calc());
@@ -296,7 +302,7 @@ const FocusView = memo(function FocusView() {
   );
 
   return (
-    <div className="h-full p-4 grid grid-cols-[260px,1fr] gap-2">
+    <div className="h-full p-4 grid grid-cols-[16.25rem,1fr] gap-2">
       <div className="flex flex-col min-h-0 p-3 ui-section">
         <h2 className="px-1 mb-3 ui-section-title">Signals</h2>
         <div className="relative mb-2">
